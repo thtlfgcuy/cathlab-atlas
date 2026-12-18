@@ -1,0 +1,677 @@
+MIT License
+
+Copyright (c) 2026 Coronary Atlas contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+EXCLUSIONS: Published cine clips in dist/media retain CC BY-NC-SA 3.0,
+as stated in dist/media/ATTRIBUTION.md. Their copyright belongs to the
+original rights holder. This MIT license does not replace that license.
+
+Native anatomical meshes in dist/atlas-geometry.js and assets/ retain
+CC BY 4.0. BodyParts3D © The Database Center for Life Science.
+See dist/atlas-attribution.md for attribution and modifications.
+This MIT license does not replace the anatomical dataset license.
+
+Author-supplied RCA recordings and posters (dist/media/r-*-upload.*) are
+separately attributed in dist/media/ATTRIBUTION.md. This MIT license does
+not grant rights to those recordings.
+
+
+# BodyParts3D anatomical surfaces
+
+**BodyParts3D, © The Database Center for Life Science (DBCLS), licensed under CC Attribution 4.0 International.**
+
+- Atlas: https://lifesciencedb.jp/bp3d/
+- Current official license and attribution requirements: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+- License: https://creativecommons.org/licenses/by/4.0/
+- Source compatibility version: 4.3; native original OBJ downloads.
+
+The official archive changed the dataset license to CC BY 4.0 on February 27, 2025. Older pages may still display the preceding license; the current archive license is cited above.
+
+## Changes in this application
+
+Native surface meshes were grouped by coronary structure and converted to indexed web geometry. All surfaces use one common coordinate transform, preserving their spatial relationships:
+
+`site = [(nativeX − 21)/32, (nativeZ − 1245)/32, (−nativeY − 125)/32]`
+
+Site axes: +X patient left, +Y superior, +Z anterior. The native-axis interpretation was checked against chamber and coronary landmarks. Scaling is a display normalization of the source millimeter coordinates. Vertex values are rounded to five decimal places in display units. No vessel centerlines or branch connections were invented. No geometric smoothing or decimation was applied. Surface normals are computed for display shading. Colors, grouping, label anchors, interactive selection, and 2D projections were added by the Coronary Atlas contributors.
+
+The 3D coronary view and 2D projections use the identical indexed triangle surfaces. Submillimeter seams between separately supplied source segments are retained; they are not evidence of an absent vessel segment. Small branch surfaces and the atlas anatomy are not a substitute for patient imaging. The displayed great vessels are partial: ascending aorta, aortic arch, brachiocephalic trunk and left subclavian trunk. The lower left common carotid is not supplied in the selected source set and is not fabricated.
+
+## Included source meshes
+
+| Display group | Native file identifiers |
+| --- | --- |
+| Left main | FJ2737 |
+| LAD | FJ6164 |
+| Diagonals | FJ2633–2640, FJ2642, FJ2648 |
+| LAD septal perforators | FJ2732–2734 |
+| Other LAD anterior/conus branches | FJ2632, FJ2641, FJ2643–2647 |
+| LCx | FJ6182 |
+| LCx branches | FJ3661–3666 |
+| RCA | FJ2723 |
+| Right marginal branches | FJ2667, FJ2668, FJ2672, FJ2674, FJ2675 |
+| RCA conus branches | FJ2670, FJ2676 |
+| RCA anterior ventricular branches | FJ2671, FJ2673, FJ2677 |
+| PDA | FJ2692, FJ2695–2700 |
+| Posterior ventricular branches | FJ2714–2722 |
+| PDA septal branches | FJ2735, FJ2736 |
+| Ventricular myocardium | FJ2428 |
+| Left and right atrial walls | FJ2438, FJ2439 |
+| Ascending aorta and arch | FJ3413, FJ3411 |
+| Brachiocephalic / left subclavian trunks | FJ3417, FJ3479 |
+
+The source download includes original OBJ files in `assets/bodyparts3d-heart-source.zip`, an asset manifest with native names, identifiers, hashes and bounds, and the reproducible compiler `scripts/compile-anatomy.py`. Branch groups retain source-defined generic identities; no unsupported D1/D2, OM1/OM2 or PL1/PL2 numbering is asserted.
+
+No DBCLS endorsement of this application is implied. Application code and cine clips have separate licenses.
+
+## Optional thoracic cage (October 14, 2026)
+
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. Downloaded from the [official Anatomography backend](https://lifesciencedb.jp/bp3d/), using compatibility version 4.3 component IDs. [Official license](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html).
+
+The optional rib cage uses 59 native components: left/right ribs 1–12, left/right costal cartilage 1–10, manubrium/body/xiphoid and thoracic vertebrae T1–T12. No rib paths were invented. `assets/bodyparts3d-rib-cage-source.zip` includes original unmodified OBJ files and a manifest with source labels, IDs and SHA-256 hashes. The latest matching sternum components FJ6400/FJ6297/FJ6272 are included once; older duplicate sternum surfaces are excluded.
+
+`compile-rib-cage.py` averages vertices in 2 mm spatial grid cells and drops collapsed/duplicate faces, then applies the exact same common patient-coordinate transform as the cardiac model. This reduces 232,822 original triangles to 113,698 background triangles. No organ-specific translation, rotation or rescaling is applied. The translucent cage is simplified anatomical context; it is not an independently validated diagnostic bone model. It is off by default and appears only in the anatomy inspection panel, never as simulated X-ray attenuation. Native atlas asymmetries and reconstruction limitations remain.
+
+
+# Coronary cine attribution
+
+## Published distal RCA comparisons
+
+The comparison viewer pairs the selected simulator recording with original figures from other patients. The source annotations apply only to the published images. No comparison changes the model angles or the recording's branch coordinates. The two LAO recordings from Aquilina et al. have no source labels for PDA or PLV. No independent adjudication of those two recordings was located.
+
+- Chen et al. *Direct subxiphoid pericardioscopic visualization of epicardial ventricular tachycardia mapping and ablation*. Heart Rhythm O2, 2022. [Figure 2, panel B](https://pmc.ncbi.nlm.nih.gov/articles/PMC8859809/#fig2). DOI 10.1016/j.hroo.2022.01.001. © 2022 Heart Rhythm Society. [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). pmc8859809-2.jpg is the complete unmodified figure. The viewer starts zoomed in on the lower right LAO angiogram. The full figure includes surgical images.
+- Veeraraghavan et al. *The Missing Coronary: A Case Series of Inferior Wall Myocardial Infarction Due to Coronary Anomalies*. Cureus, 2024. [Figure 6](https://pmc.ncbi.nlm.nih.gov/articles/PMC11343326/#FIG6). DOI 10.7759/cureus.65288. © 2024 Veeraraghavan et al. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). pmc11343326-6.jpg is the unmodified figure. This AP cranial example after intervention illustrates anomalous supply to the circumflex territory.
+
+## Simulator recordings
+
+Angiographic clips: Aquilina O, Grech V, Felice H, Debono J, Fenech A.
+*Normal adult coronary angiography.* Images Paediatr Cardiol. 2006;8(2):1–16.
+© Images in Paediatric Cardiology.
+
+Source: https://pmc.ncbi.nlm.nih.gov/articles/PMC3232562/
+License: Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported.
+https://creativecommons.org/licenses/by-nc-sa/3.0/
+Legal code: https://creativecommons.org/licenses/by-nc-sa/3.0/legalcode
+
+Clips are unchanged; filenames were shortened. Use is noncommercial with
+attribution and applicable ShareAlike conditions. No endorsement is implied.
+They are examples from real patients, separate from the atlas teaching model.
+
+| Local file | Article figure | Recorded projection |
+| --- | --- | --- |
+| l-laocran.mp4 | 15 | LCA LAO 45°, cranial 20° |
+| l-laocaud.mp4 | 17 | LCA LAO 45°, caudal 30° |
+| l-apcran.mp4 | 18 | LCA PA 0°, cranial 30° |
+| l-raocran.mp4 | 19 | LCA RAO 35°, cranial 20° |
+| l-raocaud.mp4 | 20 | LCA RAO 35°, caudal 30° |
+| r-lao.mp4 | 22 | RCA LAO 45°, neutral tilt |
+
+| Local file | Article figure | Recorded projection |
+| --- | --- | --- |
+| l-raocaud20.mp4 | 12 | LCA RAO 20°, caudal 20° |
+| l-rao10.mp4 | 13 | LCA RAO 10°, neutral tilt |
+| l-raocran10.mp4 | 14 | LCA RAO 10°, cranial 20° |
+| l-lao45.mp4 | 16 | LCA LAO 45°, neutral tilt |
+| r-pa.mp4 | 23 | RCA PA 0°, neutral tilt |
+| r-rao.mp4 | 24 | RCA RAO 30°, neutral tilt |
+| r-laocran.mp4 | 25 | RCA LAO 45°, cranial 20° |
+
+## Poster frames
+
+For figures 15, 17–20 and 22, the corresponding `.jpg` files are still frames extracted at 55% of each clip’s duration for the player poster. Frames were encoded as JPEG with no annotations or anatomical edits. They retain CC BY-NC-SA 3.0 and the above attribution.
+
+## Three additional recorded views
+
+Ivan Kruzhilov, Ivan Bessonov, Mikhail Panasiuk, Iuliia Iarkova, Ruslan Utegenov, Artem Shadrin, Maksim Kashtanov, Stanislav Sapozhnikov, Dmitrii Marchak, Alexey Frolov, Ivan Poddiakov, Stepan Botman, Pavel Blinov and Andrey Savchenko. Coronary Angiography SYNTAX dataset, main cohort. https://huggingface.co/datasets/MesserMMP/coronary-angiography-syntax/tree/bfd0797ab5c91f94e08e84b11110af064ec9b0b8
+Creative Commons Attribution 4.0 International. https://creativecommons.org/licenses/by/4.0/
+
+Only pixel data from the original anonymised DICOM sequences was encoded into H.264 MP4. All frames are retained in order at 512 × 512 and 15 frames per second. JPEG posters use the middle frame. There is no rotation, mirroring or anatomical editing. These are examples of projections. No diagnostic classification or endorsement is implied.
+
+| Local file | Projection | Source file | Frames |
+|---|---|---|---:|
+| l-apcaud.mp4 | LCA RAO 0.87°, caudal 28.59° | chunk2 / IM-2086-0068-0001.dcm | 64 |
+| r-lao30.mp4 | RCA LAO 29.90°, cranial 0.15° | chunk4 / IM-0612-0035.dcm | 35 |
+| r-laocaud.mp4 | RCA LAO 42.85°, caudal 9.97° | chunk5 / IM-0959-0053.dcm | 46 |
+
+Source paths, SHA-256 hashes of the DICOM files, frame counts, cine rates and the primary and secondary positioner angles from (0018,1510) and (0018,1511) are in atlas/cine-sources.json. Angle signs follow https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.8.7.5.html. These three recordings have their own licence. The noncommercial conditions on the Aquilina material still apply to the collection.
+
+## Teaching overlay
+
+The optional moving labels in Coronary cineangiography are additional annotations for this atlas. They are separate from the original recordings and any text embedded in them. The annotations for the journal clips follow CC BY-NC-SA 3.0 as above. The DICOM-derived annotations follow CC BY 4.0 as above.
+
+Each entry in atlas/tracks.json is keyed to the local MP4 and the label in the film. Points are zero-based pixel centres from the top left, in presentation order at 12 fps for the journal and 15 fps for the DICOM sequences. Each visible point was chosen on that recording and refined locally from image intensity. Nulls omit the pointer when contrast is poor. The points identify a segment of the named vessel. They do not track a specific tissue point, stenosis or lumen boundary. The 3D heart is a different subject. Training use only, pending independent review by an interventional cardiologist.
+
+Eight left coronary views include selected diagonal or obtuse marginal branches. The straight and cranial LAO 45° right coronary films include the posterior descending artery (PDA) and posterolateral ventricular branch (PLV). A note beside the label controls explains that PDA and PLV are inferred from the anatomy. Both need specialist confirmation. The source films do not independently label those vessels. Other views omit branches where origin, overlap or contrast limits identification.
+
+The model shares the vessel or branch group colour via atlas/cine-vessels.js. D1 and D2 follow the numbering in the selected film and highlight the model’s diagonal group. OM highlights the circumflex branches, PLV highlights the posterior ventricular branches and PDA highlights the atlas PDA. These group highlights cannot establish branch identity in a different patient.
+
+For review, pause and scrub each run, compare the ring centre with the opacified vessel and verify its origin and course across adjacent frames. Recheck every point after any change to source media, cropping, timing or frame order. The automated tests verify software alignment and media identity, and cannot establish anatomical correctness.
+
+
+# Culprit cases • Clinical media acknowledgements
+
+Teaching cases using original journal media from PubMed Central. The films are distributed unchanged. The interface displays individual panels of published figures and retains the original arrows and circles where present. Separate teaching overlays are approximate and do not represent independent clinical measurements. The text, questions and scoring are independent educational material. No endorsement is implied.
+
+CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+CC BY-NC 4.0 — https://creativecommons.org/licenses/by-nc/4.0/
+CC BY-NC-ND 4.0 — https://creativecommons.org/licenses/by-nc-nd/4.0/
+
+Keep this collection noncommercial and preserve the original films, attribution and licence notices. Consult each paper and its notices for the terms of reuse.
+
+## 01 • case-01a.mp4 through case-01c.mp4
+Oludamilola Akinmolayemi et al. Refractory Acute Myocardial Infarction Cardiogenic Shock Due to Left Ventricular Outflow Tract Obstruction. JACC Case Reports. © 2025 The Authors. CC BY 4.0.
+Videos 1–3, PMC12462146.1, mmc1.mp4 to mmc3.mp4.
+https://pmc.ncbi.nlm.nih.gov/articles/PMC12462146/
+
+## 02 • case-02a.mp4 and case-02b.mp4
+Diana Otero et al. Complication of Late Presenting STEMI Due to Avoidance of Medical Care During the COVID-19 Pandemic. JACC Case Reports. © 2020 The Authors. CC BY-NC-ND 4.0.
+Videos 1–2, PMC7269918.2, mmc1.mp4 and mmc2.mp4.
+https://pmc.ncbi.nlm.nih.gov/articles/PMC7269918/
+
+## 03 • case-03.jpg
+Creighton W. Don et al. 2021 ACC/AHA/SCAI Coronary Artery Revascularization Guidelines for Managing the Nonculprit Artery in STEMI. JACC Case Reports. © 2022 The Authors. CC BY 4.0.
+Figure 1, PMC9175203.1, gr1.jpg. Panels B, D and C displayed separately.
+https://pmc.ncbi.nlm.nih.gov/articles/PMC9175203/
+
+## 04 • case-04.mp4
+Kaitlyn E. McSurdy and Aryan Aiyer. Acute Coronary Syndrome in a Master’s Athlete and No Modifiable Risk: Gaps in Return-to-Play Guidance. JACC Case Reports. © 2026 The Authors. CC BY-NC-ND 4.0.
+Video 3, PMC13379868.1, mmc3.mp4.
+https://pmc.ncbi.nlm.nih.gov/articles/PMC13379868/
+
+## 05 • case-05a.mp4 and case-05b.mp4
+Olatunde Ola et al. Single Coronary Artery Anomaly in a Woman With Acute ST-Segment Elevation Myocardial Infarction. JACC Case Reports. © 2020 The Authors. CC BY-NC-ND 4.0.
+Videos 1–2, PMC8301698.1, mmc1.mp4 and mmc2.mp4.
+https://pmc.ncbi.nlm.nih.gov/articles/PMC8301698/
+
+
+## 06 • case-06.jpg
+Ryo Shigeno and Atsushi Hirohata. Excimer laser coronary angioplasty without stenting in a 37-year-old man with acute coronary syndrome involving left main trunk: a case report. European Heart Journal – Case Reports. © The Authors 2024. CC BY 4.0. Figure 1A, B and D.
+https://pmc.ncbi.nlm.nih.gov/articles/PMC11095545/
+
+## 07 and 11 • case-07.jpg and case-11.jpg
+Sumita Barua et al. The role of intracoronary thrombolysis in selected patients presenting with ST-elevation myocardial infarction: a case series. European Heart Journal – Case Reports. © The Authors 2020. CC BY-NC 4.0. Patient 4, figure 7A and E. Patient 1, figure 1A1, A2 and C.
+https://pmc.ncbi.nlm.nih.gov/articles/PMC7649476/
+
+## 08 • case-08.jpg
+Takuro Matsuda et al. Safety and Sufficient Cardiac Rehabilitation With a Wearable Activity Tracker in a Patient With Acute Myocardial Infarction and Residual Stenosis. Cardiology Research. © 2025 Authors. CC BY-NC 4.0. Figure 1a and b.
+https://pmc.ncbi.nlm.nih.gov/articles/PMC12339245/
+
+## 09 • case-09.jpg
+Samir A. Shah and Sonia R. Samtani. Rare Plaque Rupture Within a Myocardial Bridge Presenting as Acute Anterior STEMI. JACC Case Reports. © 2026 The Authors. CC BY 4.0. Figure 1A, B and D.
+https://pmc.ncbi.nlm.nih.gov/articles/PMC13184882/
+
+## 10 and 12 • case-10.webp and case-12.webp
+Amad Chohan et al. Hydrodynamic Contrast Recanalization for Crossing Challenging Culprit Occlusions in Acute Myocardial Infarction. JACC Case Reports. © 2026 The Authors. CC BY 4.0. Case 2, figure 3A and B. Case 1, figure 2, first two views.
+https://pmc.ncbi.nlm.nih.gov/articles/PMC13531089/
+
+## 13 • case-13.jpg
+Asher Gorantla et al. Less Is More: A Case of Delayed Return of Normal Conduction. Cureus. © 2026 Gorantla et al. CC BY 4.0. Figure 2A and B.
+https://pmc.ncbi.nlm.nih.gov/articles/PMC13035179/
+
+## 14 • case-14.jpg
+Ji Woong Roh et al. Successful Primary Percutaneous Coronary Intervention without Stenting: Insight from Optimal Coherence Tomography. Yonsei Medical Journal. © Yonsei University College of Medicine 2022. CC BY-NC 4.0. Figure 1A and C.
+https://pmc.ncbi.nlm.nih.gov/articles/PMC8965435/
+
+## 15 • case-15.mp4
+Akruti P. Prabhakar et al. Evolution of a Pseudoaneurysm Due to Microvascular Obstruction in Myocardial Infarction Assessed by Cardiac Magnetic Resonance. JACC Case Reports. © 2025 The Authors. CC BY-NC-ND 4.0. Video 2, PMC12441415.1/mmc2.mp4, unchanged.
+https://pmc.ncbi.nlm.nih.gov/articles/PMC12441415/
+
+## Lesion practice • CADICA
+Jiménez-Partinen, A., Molina-Cabello, M. A., Thurnhofer-Hemsi, K., Palomo, E. J., Rodríguez-Capitán, J., Molina-Ramos, A. I., & Jiménez-Navarro, M. (2024). CADICA: A new dataset for coronary artery disease detection by using invasive coronary angiography. Expert Systems, 41(12), e13708.
+https://doi.org/10.1111/exsy.13708
+
+CADICA v5, CC BY 4.0. Hospital Universitario Virgen de la Victoria, Málaga, Spain.
+https://doi.org/10.17632/p9bpx9ctcv.5
+https://www.kaggle.com/datasets/ariadnapartinen/cadica-a-new-dataset-for-coronary-artery-disease/versions/3
+
+300 unchanged PNGs from selectedVideos across 42 patient folders, one per run. Filenames retain the source patient, run and frame identifiers. For 198 positive frames the app converts all 287 groundtruth boxes to display percentages and represents grade codes as inclusive whole-number ranges. The 102 negative frames are selected frames from runs listed in nonlesionVideos.txt. A negative label applies only to that run. Severity alone cannot identify a clinical culprit.
+
+### CADICA cine playback
+The 300 accompanying MP4s contain 14,280 sequential frames from those same 300 selectedVideos runs. The source PNG sequences were encoded as H.264 at 512 × 512 pixels and the [reported 10 frames per second](https://onlinelibrary.wiley.com/doi/full/10.1111/exsy.13708). There is no interpolation. Each unmodified marking PNG was matched byte for byte to its source frame before encoding. Playback uses lossy compression. Scoring uses only the stationary source image and its own annotations. CADICA attribution and CC BY 4.0 apply to the derived clips.
+
+
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+react
+MIT License
+
+Copyright (c) Meta Platforms, Inc. and affiliates.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+react-dom
+MIT License
+
+Copyright (c) Meta Platforms, Inc. and affiliates.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+scheduler
+MIT License
+
+Copyright (c) Meta Platforms, Inc. and affiliates.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+lucide-react
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+@fontsource-variable/inter
+Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+@fontsource-variable/manrope
+Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+@fontsource-variable/source-serif-4
+Google Inc.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
